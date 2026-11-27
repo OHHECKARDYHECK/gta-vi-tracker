@@ -19,13 +19,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Regression tests
         run: python3 -m unittest discover -s tests -v
       - name: Install browser fallback
+        continue-on-error: true
         run: |
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium
