@@ -1,4 +1,4 @@
-import json, os, re, urllib.request, concurrent.futures, unicodedata
+import json, os, re, urllib.request, concurrent.futures, unicodedata, html
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from datetime import datetime, timezone
@@ -54,8 +54,8 @@ def fallback(s,raw):
         if m: return Decimal(m.group(1))
     if s['name']=='TopPlayer':
         if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key \(US\)',t,re.I): return None
-        if not re.search(r'Edition\s+Standard',t,re.I): return None
-        m=re.search(r'Key\s*·\s*United States\s*A code you redeem on your own account\.\s*\$([0-9]+\.[0-9]{2})',t,re.I)
+        if not re.search(r'Edition\s*Standard',t,re.I): return None
+        m=re.search(r'Key\s*·\s*United States\s*A code you redeem on your own account\.\s*\$\s*([0-9]+\.[0-9]{2})',t,re.I)
         selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\s+keys? in stock\b',t,re.I)
         if m and selected and m.group(1)==selected.group(1): return Decimal(m.group(1))
     if s['name']=='LDShop':
@@ -116,6 +116,11 @@ def check(s):
                         page.wait_for_timeout(3500)
                         raw=page.content()
                         extract(s,raw,r)
+                        if r['price'] is None:
+                            visible=page.locator('body').inner_text(timeout=5000)
+                            candidate=fallback(s,html.escape(visible))
+                            if candidate is not None and candidate.is_finite() and candidate>0:
+                                r.update(price=float(candidate),status='Advertised USD price; fees and checkout unverified')
                         r['browser_status']='Rendered; qualifying offer '+('found' if r['price'] is not None else 'not found')
                         if r['price'] is not None: r['method']='browser'
                 finally: browser.close()
