@@ -1,0 +1,26 @@
+name: Price check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: price-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check prices
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 tracker.py
+      - name: Save results
+        run: |
+          git config user.name price-tracker
+          git config user.email price-tracker@users.noreply.github.com
+          git add docs/data.json
+          git diff --cached --quiet || (git commit -m "Update price data" && git push)
