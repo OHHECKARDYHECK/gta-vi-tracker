@@ -47,7 +47,7 @@ def fallback(s,raw):
         if not re.search(r'Can be activated in United States',t,re.I): return None
         m=re.search(r'Xbox Series X/S\s*·\s*GLOBAL\s*·\s*Key\s*·\s*Standard Edition\s+([0-9]+\.[0-9]{2})\s*USD',t,re.I)
         if m: return Decimal(m.group(1))
-    if s['name']=='Kinguin':
+    if s['name'] in ('Kinguin','Kinguin US'):
         if not re.search(r'Can be activated in\s*:?\s*United States',t,re.I): return None
         if not re.search(r'Grand Theft Auto VI Xbox Series X\s*[|/]\s*S CD Key',t,re.I): return None
         m=re.search(r'Offers from other sellers\s+Lowest price\s+\$\s*([0-9]+\.[0-9]{2})',t,re.I)
@@ -144,9 +144,9 @@ def main():
     priced=sorted((r for r in rows if r['price'] is not None),key=lambda r:r['price'])
     prior=old.get('history',[])
     stable=set(prior[-1]['prices']) if prior else set()
-    ready=len(rows)>=7 and len(stable.intersection(r['name'] for r in priced))>=4
+    ready=len(rows)>=7 and len(stable.intersection(r['name'] for r in priced))>=2
     if webhook and not sent and ready:
-        lines=['GTA VI — initial US Xbox digital price sheet',now,'Advertised USD; checkout fees and coupons unverified.']
+        lines=['GTA VI — initial US Xbox digital price sheet (partial coverage)',now,'Advertised USD; checkout fees and coupons unverified.']
         lines.extend(f"{r['name']}: ${r['price']:.2f} — <{r['url']}>" for r in priced)
         lines.append('Unavailable / unverified: '+', '.join(r['name'] for r in rows if r['price'] is None))
         msg='\n'.join(lines)
