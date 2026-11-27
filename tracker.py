@@ -1,0 +1,71 @@
+import json, os, re, urllib.request, concurrent.futures
+from html.parser import HTMLParser
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+class Parser(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.active=False; self.buf=''; self.items=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=='script' and dict(attrs).get('type')=='application/ld+json':
+            self.active=True; self.buf=''
+    def handle_data(self,data):
+        if self.active: self.buf+=data
+    def handle_endtag(self,tag):
+        if tag=='script' and self.active:
+            self.active=False
+            try: self.items.append(json.loads(self.buf))
+            except ValueError: pass
+def walk(x):
+    if isinstance(x,dict):
+        yield x
+        for v in x.values(): yield from walk(v)
+    elif isinstance(x,list):
+        for v in x: yield from walk(v)
+def check(s):
+    r={**s,'status':'No qualifying structured offer','price':None}
+    try:
+        req=urllib.request.Request(s['url'],headers={'User-Agent':'PersonalPriceTracker/1.0'})
+        with urllib.request.urlopen(req,timeout=20) as f: raw=f.read(3000000).decode('utf-8','replace')
+        p=Parser(); p.feed(raw); prices=[]
+        for item in walk(p.items):
+            if 'Product' not in item.get('@type',[]): continue
+            desc=' '.join(str(item.get(k,'')) for k in ('name','description')).lower()
+            if not re.search(r'grand theft auto (vi|6)\b|gta (vi|6)\b',desc): continue
+            if not re.search(r'xbox series',desc): continue
+            if re.search(r'ultimate|deluxe|account|vpn|physical|code.in.box|subscription|game pass|premium edition',desc): continue
+            if not re.search(r'\bstandard\b',desc): continue
+            if not re.search(r'\b(united states|us region|usa|us key)\b',desc): continue
+            if not re.search(r'digital|redeemable|cd key|download code',desc): continue
+            for offer in walk(item.get('offers',[])):
+                if offer.get('@type')!='Offer' or offer.get('priceCurrency')!='USD': continue
+                if str(offer.get('availability','')).split('/')[-1] not in ('InStock','PreOrder'): continue
+                try:
+                    price=Decimal(str(offer['price']))
+                    if price.is_finite() and price>0: prices.append(price)
+                except Exception: pass
+        if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
+    except Exception as e: r['status']='Unavailable: '+type(e).__name__
+    return r
+def main():
+    path=Path('docs/data.json'); path.parent.mkdir(exist_ok=True)
+    old=json.loads(path.read_text()) if path.exists() else {}
+    last=old.get('last_prices',{}); alerts=[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        rows=list(pool.map(check,json.loads(Path('sources.json').read_text())))
+    now=datetime.now(timezone.utc).isoformat()
+    for row in rows:
+        price=row['price']; name=row['name']
+        if price is None: continue
+        prev=last.get(name)
+        if (prev is not None and price<prev) or (price<=40 and (prev is None or prev>40)):
+            alerts.append(f"{name}: ${price:.2f} (previous: {prev}) — advertised only, fees unverified. {row['url']}")
+        last[name]=price
+    history=(old.get('history',[])+[{'time':now,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
+    webhook=os.getenv('DISCORD_WEBHOOK')
+    if alerts and webhook:
+        for msg in alerts:
+            req=urllib.request.Request(webhook,data=json.dumps({'content':msg,'allowed_mentions':{'parse':[]}}).encode(),headers={'Content-Type':'application/json','User-Agent':'PersonalPriceTracker/1.0'})
+            with urllib.request.urlopen(req,timeout=15): pass
+    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history},indent=2))
+if __name__=='__main__': main()
