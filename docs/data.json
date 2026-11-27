@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T21:46:31.756543+00:00",
+  "updated": "2026-11-27T22:08:20.785950+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -22,7 +22,7 @@
       "status": "Advertised USD price; fees and checkout unverified",
       "price": 65.66,
       "diagnostics": {
-        "html_bytes": 1210112,
+        "html_bytes": 1210113,
         "visible_chars": 7712,
         "jsonld_products": 1,
         "usd_tokens": 5,
@@ -52,8 +52,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 221122,
-        "visible_chars": 11091,
+        "html_bytes": 221417,
+        "visible_chars": 11103,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -73,7 +73,7 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 228960,
+        "html_bytes": 228957,
         "visible_chars": 4719,
         "jsonld_products": 1,
         "usd_tokens": 16,
@@ -99,33 +99,15 @@
       "name": "Keyfinder",
       "url": "https://www.keyfinder.gg/en/game/gta-6/united-states",
       "kind": "comparison",
-      "status": "No qualifying structured offer",
-      "price": null,
-      "diagnostics": {
-        "html_bytes": 438528,
-        "visible_chars": 13101,
-        "jsonld_products": 1,
-        "usd_tokens": 90,
-        "title_present": true,
-        "region_present": true
-      },
-      "browser_status": "Rendered; qualifying offer not found"
+      "status": "Comparison discovery only; direct merchant verification required",
+      "price": null
     },
     {
       "name": "AnyCDKey",
       "url": "https://anycdkey.com/product/gta-vi/",
       "kind": "comparison",
-      "status": "No qualifying structured offer",
-      "price": null,
-      "diagnostics": {
-        "html_bytes": 140493,
-        "visible_chars": 15869,
-        "jsonld_products": 1,
-        "usd_tokens": 243,
-        "title_present": true,
-        "region_present": true
-      },
-      "browser_status": "Rendered; qualifying offer not found"
+      "status": "Comparison discovery only; direct merchant verification required",
+      "price": null
     },
     {
       "name": "GamersUnchained",
@@ -222,12 +204,19 @@
         "Kinguin": 65.66,
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-27T22:08:20.785950+00:00",
+      "prices": {
+        "Kinguin": 65.66,
+        "Xbox": 79.99
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
     "GITHUB_EVENT_NAME": "push",
-    "GITHUB_RUN_ID": "46072374402",
-    "GITHUB_SHA": "6b079f7ea09672f043673cfe519a4ffba62c09f0"
+    "GITHUB_RUN_ID": "46074622522",
+    "GITHUB_SHA": "2720b34bc5526977429fb761dbef1c0be83d7278"
   }
 }
