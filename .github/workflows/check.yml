@@ -5,13 +5,17 @@ on:
     - cron: '*/5 * * * *'
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: price-check
   cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - name: Check prices
@@ -24,3 +28,7 @@ jobs:
           git config user.email price-tracker@users.noreply.github.com
           git add docs/data.json
           git diff --cached --quiet || (git commit -m "Update price data" && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
