@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T22:51:14.815352+00:00",
+  "updated": "2026-11-27T22:53:05.726776+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -22,7 +22,7 @@
       "status": "Advertised USD price; fees and checkout unverified",
       "price": 65.66,
       "diagnostics": {
-        "html_bytes": 1210104,
+        "html_bytes": 1210108,
         "visible_chars": 7712,
         "jsonld_products": 1,
         "usd_tokens": 5,
@@ -52,7 +52,7 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 222185,
+        "html_bytes": 221832,
         "visible_chars": 11103,
         "jsonld_products": 1,
         "usd_tokens": 7,
@@ -73,7 +73,7 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 228955,
+        "html_bytes": 228919,
         "visible_chars": 4718,
         "jsonld_products": 1,
         "usd_tokens": 16,
@@ -114,6 +114,34 @@
       "url": "https://www.gamersunchained.com/game/xbox/grand-theft-auto-vi",
       "kind": "comparison",
       "status": "Unavailable: HTTP 429",
+      "price": null
+    },
+    {
+      "name": "Pillao",
+      "url": "https://pillaojuegos.com/us/juego/grand-theft-auto-vi/",
+      "kind": "comparison",
+      "status": "Comparison discovery only; direct merchant verification required",
+      "price": null
+    },
+    {
+      "name": "SuperDuperBundle",
+      "url": "https://superduperbundle.com/game/grand-theft-auto-vi/xbox/",
+      "kind": "comparison",
+      "status": "Comparison discovery only; direct merchant verification required",
+      "price": null
+    },
+    {
+      "name": "GoboKeys",
+      "url": "https://gobokeys.com/en/product/grand-theft-auto-vi",
+      "kind": "comparison",
+      "status": "Comparison discovery only; direct merchant verification required",
+      "price": null
+    },
+    {
+      "name": "Driffle",
+      "url": "https://driffle.com/store/xbox-games",
+      "kind": "comparison",
+      "status": "Comparison discovery only; direct merchant verification required",
       "price": null
     }
   ],
@@ -218,12 +246,19 @@
         "Kinguin": 65.66,
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-27T22:53:05.726776+00:00",
+      "prices": {
+        "Kinguin": 65.66,
+        "Xbox": 79.99
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
     "GITHUB_EVENT_NAME": "push",
-    "GITHUB_RUN_ID": "46078980243",
-    "GITHUB_SHA": "a9442e45a3b45d06edf980225034246f814d7b82"
+    "GITHUB_RUN_ID": "46079209500",
+    "GITHUB_SHA": "9905956fb57d9902cb3e8ed6418e33caef055591"
   }
 }
