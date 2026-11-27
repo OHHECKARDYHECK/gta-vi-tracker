@@ -1,17 +1,33 @@
 {
-  "updated": "2026-11-27T15:21:39.959111+00:00",
+  "updated": "2026-11-27T19:54:07.253347+00:00",
   "rows": [
     {
       "name": "LDShop",
       "url": "https://www.ldshop.gg/card/grand-theft-auto-vi-xbox.html",
       "status": "No qualifying structured offer",
-      "price": null
+      "price": null,
+      "diagnostics": {
+        "html_bytes": 148358,
+        "visible_chars": 15180,
+        "jsonld_products": 1,
+        "usd_tokens": 2,
+        "title_present": true,
+        "region_present": true
+      }
     },
     {
       "name": "Kinguin",
       "url": "https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
       "status": "No qualifying structured offer",
-      "price": null
+      "price": null,
+      "diagnostics": {
+        "html_bytes": 1210082,
+        "visible_chars": 7712,
+        "jsonld_products": 1,
+        "usd_tokens": 5,
+        "title_present": true,
+        "region_present": false
+      }
     },
     {
       "name": "Xbox",
@@ -29,7 +45,15 @@
       "name": "Eneba",
       "url": "https://www.eneba.com/xbox-grand-theft-auto-vi-xbox-series-x-s-xbox-live-key-united-states",
       "status": "No qualifying structured offer",
-      "price": null
+      "price": null,
+      "diagnostics": {
+        "html_bytes": 200260,
+        "visible_chars": 10006,
+        "jsonld_products": 1,
+        "usd_tokens": 0,
+        "title_present": true,
+        "region_present": true
+      }
     },
     {
       "name": "G2A",
@@ -41,7 +65,15 @@
       "name": "TopPlayer",
       "url": "https://topplayer.gg/games/grand-theft-auto-vi-xbox-series-x-s-cd-key-us",
       "status": "No qualifying structured offer",
-      "price": null
+      "price": null,
+      "diagnostics": {
+        "html_bytes": 227886,
+        "visible_chars": 4718,
+        "jsonld_products": 1,
+        "usd_tokens": 16,
+        "title_present": true,
+        "region_present": true
+      }
     }
   ],
   "last_prices": {
@@ -88,6 +120,12 @@
     },
     {
       "time": "2026-11-27T15:21:39.959111+00:00",
+      "prices": {
+        "Xbox": 79.99
+      }
+    },
+    {
+      "time": "2026-11-27T19:54:07.253347+00:00",
       "prices": {
         "Xbox": 79.99
       }
