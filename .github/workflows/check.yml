@@ -1,8 +1,15 @@
 name: Price check
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tracker.py
+      - sources.json
+      - '.github/workflows/check.yml'
+      - 'tests/**'
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '3-58/5 * * * *'
 permissions:
   contents: write
   pages: write
@@ -20,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check prices
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK: '' # Temporarily muted at user request
         run: python3 tracker.py
       - name: Save results
         run: |
