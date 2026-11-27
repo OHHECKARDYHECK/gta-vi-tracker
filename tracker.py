@@ -102,9 +102,24 @@ def main():
         last[name]=price
     history=(old.get('history',[])+[{'time':now,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
     webhook=os.getenv('DISCORD_WEBHOOK')
-    if alerts and webhook:
-        for msg in alerts:
-            req=urllib.request.Request(webhook,data=json.dumps({'content':msg,'allowed_mentions':{'parse':[]}}).encode(),headers={'Content-Type':'application/json','User-Agent':'PersonalPriceTracker/1.0'})
-            with urllib.request.urlopen(req,timeout=15): pass
-    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history},indent=2))
+    sent=old.get('initial_sheet_sent')
+    def send(msg):
+        req=urllib.request.Request(webhook,data=json.dumps({'content':msg,'allowed_mentions':{'parse':[]}}).encode(),headers={'Content-Type':'application/json','User-Agent':'PersonalPriceTracker/1.0'})
+        with urllib.request.urlopen(req,timeout=15) as response:
+            if not 200 <= response.status < 300: raise RuntimeError('Discord delivery failed')
+    priced=sorted((r for r in rows if r['price'] is not None),key=lambda r:r['price'])
+    prior=old.get('history',[])
+    stable=set(prior[-1]['prices']) if prior else set()
+    ready=len(rows)>=7 and len(stable.intersection(r['name'] for r in priced))>=4
+    if webhook and not sent and ready:
+        lines=['GTA VI — initial US Xbox digital price sheet',now,'Advertised USD; checkout fees and coupons unverified.']
+        lines.extend(f"{r['name']}: ${r['price']:.2f} — <{r['url']}>" for r in priced)
+        lines.append('Unavailable / unverified: '+', '.join(r['name'] for r in rows if r['price'] is None))
+        msg='\n'.join(lines)
+        if len(msg)<=2000:
+            send(msg)
+            sent=now
+    elif webhook and sent:
+        for msg in alerts: send(msg)
+    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history,'initial_sheet_sent':sent},indent=2))
 if __name__=='__main__': main()
