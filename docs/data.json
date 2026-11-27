@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T19:54:07.253347+00:00",
+  "updated": "2026-11-27T20:53:07.924004+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -47,7 +47,7 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 200260,
+        "html_bytes": 199382,
         "visible_chars": 10006,
         "jsonld_products": 1,
         "usd_tokens": 0,
@@ -67,8 +67,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 227886,
-        "visible_chars": 4718,
+        "html_bytes": 227880,
+        "visible_chars": 4715,
         "jsonld_products": 1,
         "usd_tokens": 16,
         "title_present": true,
@@ -129,7 +129,18 @@
       "prices": {
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-27T20:53:07.924004+00:00",
+      "prices": {
+        "Xbox": 79.99
+      }
     }
   ],
-  "initial_sheet_sent": null
+  "initial_sheet_sent": null,
+  "execution": {
+    "GITHUB_EVENT_NAME": "push",
+    "GITHUB_RUN_ID": "46066574744",
+    "GITHUB_SHA": "09e3efe64f3cc13c9716911726335c68777317de"
+  }
 }
