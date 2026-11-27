@@ -1,5 +1,6 @@
 import json, os, re, urllib.request, concurrent.futures
 from html.parser import HTMLParser
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -25,7 +26,7 @@ def walk(x):
 def check(s):
     r={**s,'status':'No qualifying structured offer','price':None}
     try:
-        req=urllib.request.Request(s['url'],headers={'User-Agent':'PersonalPriceTracker/1.0'})
+        req=urllib.request.Request(s['url'],headers={'User-Agent':'Mozilla/5.0 (compatible; PersonalPriceTracker/1.0)', 'Accept':'text/html,application/xhtml+xml', 'Accept-Language':'en-US,en;q=0.9'})
         with urllib.request.urlopen(req,timeout=20) as f: raw=f.read(3000000).decode('utf-8','replace')
         p=Parser(); p.feed(raw); prices=[]
         for item in walk(p.items):
@@ -45,6 +46,7 @@ def check(s):
                     if price.is_finite() and price>0: prices.append(price)
                 except Exception: pass
         if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
+    except HTTPError as e: r['status']='Unavailable: HTTP '+str(e.code)
     except Exception as e: r['status']='Unavailable: '+type(e).__name__
     return r
 def main():
