@@ -1,4 +1,4 @@
-import json, os, re, urllib.request, concurrent.futures
+import json, os, re, urllib.request, concurrent.futures, unicodedata
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from datetime import datetime, timezone
@@ -34,7 +34,8 @@ class Visible(HTMLParser):
         if not self.hidden and data.strip(): self.parts.append(data.strip())
 
 def fallback(s,raw):
-    v=Visible(); v.feed(raw); t=' '.join(v.parts)
+    v=Visible(); v.feed(raw); t=unicodedata.normalize('NFKC',' '.join(v.parts))
+    t=re.sub(r'\s+',' ',t)
     if s['name']=='Xbox':
         m=re.search(r'Grand Theft Auto VI\s+Rockstar Games.{0,100}?\$([0-9]+\.[0-9]{2})',t,re.I)
         if m and re.search(r'Xbox Series X\s*\|\s*S',t,re.I): return Decimal(m.group(1))
@@ -47,9 +48,9 @@ def fallback(s,raw):
         m=re.search(r'Xbox Series X/S\s*·\s*GLOBAL\s*·\s*Key\s*·\s*Standard Edition\s+([0-9]+\.[0-9]{2})\s*USD',t,re.I)
         if m: return Decimal(m.group(1))
     if s['name']=='Kinguin':
-        if not re.search(r'Can be activated in:\s*United States',t,re.I): return None
-        if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key',t,re.I): return None
-        m=re.search(r'Offers from other sellers\s+Lowest price\s+\$([0-9]+\.[0-9]{2})',t,re.I)
+        if not re.search(r'Can be activated in\s*:?\s*United States',t,re.I): return None
+        if not re.search(r'Grand Theft Auto VI Xbox Series X\s*[|/]\s*S CD Key',t,re.I): return None
+        m=re.search(r'Offers from other sellers\s+Lowest price\s+\$\s*([0-9]+\.[0-9]{2})',t,re.I)
         if m: return Decimal(m.group(1))
     if s['name']=='TopPlayer':
         if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key \(US\)',t,re.I): return None
@@ -67,7 +68,7 @@ def check(s):
     r={**s,'status':'No qualifying structured offer','price':None}
     try:
         req=urllib.request.Request(s['url'],headers={'User-Agent':'Mozilla/5.0 (compatible; PersonalPriceTracker/1.0)', 'Accept':'text/html,application/xhtml+xml', 'Accept-Language':'en-US,en;q=0.9'})
-        with urllib.request.urlopen(req,timeout=20) as f: raw=f.read(3000000).decode('utf-8','replace')
+        with urllib.request.urlopen(req,timeout=20) as f: raw=f.read(12000000).decode('utf-8','replace')
         p=Parser(); p.feed(raw); prices=[]
         for item in walk(p.items):
             if 'Product' not in item.get('@type',[]): continue
@@ -89,6 +90,9 @@ def check(s):
             candidate=fallback(s,raw)
             if candidate is not None: prices.append(candidate)
         if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
+        else:
+            v=Visible(); v.feed(raw); visible=' '.join(v.parts)
+            r['diagnostics']={'html_bytes':len(raw),'visible_chars':len(visible),'jsonld_products':sum(1 for x in walk(p.items) if 'Product' in str(x.get('@type',''))),'usd_tokens':len(re.findall(r'\$\s*\d+\.\d{2}|\d+\.\d{2}\s*USD',visible)),'title_present':bool(re.search(r'Grand Theft Auto (VI|6)',visible,re.I)),'region_present':bool(re.search(r'United States|US only',visible,re.I))}
     except HTTPError as e: r['status']='Unavailable: HTTP '+str(e.code)
     except Exception as e: r['status']='Unavailable: '+type(e).__name__
     return r
