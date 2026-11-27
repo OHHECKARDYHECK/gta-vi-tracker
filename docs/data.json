@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T21:37:37.966803+00:00",
+  "updated": "2026-11-27T21:45:24.851694+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -22,7 +22,7 @@
       "status": "Advertised USD price; fees and checkout unverified",
       "price": 65.66,
       "diagnostics": {
-        "html_bytes": 1210140,
+        "html_bytes": 1210108,
         "visible_chars": 7712,
         "jsonld_products": 1,
         "usd_tokens": 5,
@@ -52,8 +52,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 221306,
-        "visible_chars": 11103,
+        "html_bytes": 221431,
+        "visible_chars": 11091,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -81,6 +81,58 @@
         "region_present": true
       },
       "browser_status": "Rendered; qualifying offer not found"
+    },
+    {
+      "name": "G2A US",
+      "url": "https://www.g2a.com/grand-theft-auto-vi-xbox-series-x-s-xbox-live-key-united-states-i10000206686008",
+      "status": "Unavailable: HTTP 403",
+      "price": null
+    },
+    {
+      "name": "GG.deals",
+      "url": "https://gg.deals/game/grand-theft-auto-vi-xbox-series/",
+      "kind": "comparison",
+      "status": "Unavailable: HTTP 403",
+      "price": null
+    },
+    {
+      "name": "Keyfinder",
+      "url": "https://www.keyfinder.gg/en/game/gta-6/united-states",
+      "kind": "comparison",
+      "status": "No qualifying structured offer",
+      "price": null,
+      "diagnostics": {
+        "html_bytes": 438528,
+        "visible_chars": 13101,
+        "jsonld_products": 1,
+        "usd_tokens": 90,
+        "title_present": true,
+        "region_present": true
+      },
+      "browser_status": "Rendered; qualifying offer not found"
+    },
+    {
+      "name": "AnyCDKey",
+      "url": "https://anycdkey.com/product/gta-vi/",
+      "kind": "comparison",
+      "status": "No qualifying structured offer",
+      "price": null,
+      "diagnostics": {
+        "html_bytes": 140640,
+        "visible_chars": 15869,
+        "jsonld_products": 1,
+        "usd_tokens": 243,
+        "title_present": true,
+        "region_present": true
+      },
+      "browser_status": "Rendered; qualifying offer not found"
+    },
+    {
+      "name": "GamersUnchained",
+      "url": "https://www.gamersunchained.com/game/xbox/grand-theft-auto-vi",
+      "kind": "comparison",
+      "status": "Unavailable: HTTP 429",
+      "price": null
     }
   ],
   "last_prices": {
@@ -156,12 +208,19 @@
         "Kinguin": 65.66,
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-27T21:45:24.851694+00:00",
+      "prices": {
+        "Kinguin": 65.66,
+        "Xbox": 79.99
+      }
     }
   ],
   "initial_sheet_sent": null,
   "execution": {
     "GITHUB_EVENT_NAME": "push",
-    "GITHUB_RUN_ID": "46071432246",
-    "GITHUB_SHA": "d07b570eb47bec7385358ff1d4ab58e837ab752f"
+    "GITHUB_RUN_ID": "46072236012",
+    "GITHUB_SHA": "49c0c632c912fd87ce4d6301d6cb16600e7b131f"
   }
 }
