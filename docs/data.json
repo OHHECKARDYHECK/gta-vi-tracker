@@ -1,0 +1,30 @@
+{
+  "updated": "2026-11-27T10:35:07.301759+00:00",
+  "rows": [
+    {
+      "name": "LDShop",
+      "url": "https://www.ldshop.gg/card/grand-theft-auto-vi-xbox.html",
+      "status": "Unavailable: HTTPError",
+      "price": null
+    },
+    {
+      "name": "Kinguin",
+      "url": "https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
+      "status": "Unavailable: HTTPError",
+      "price": null
+    },
+    {
+      "name": "Xbox",
+      "url": "https://www.xbox.com/en-US/games/gta-vi",
+      "status": "Unavailable: HTTPError",
+      "price": null
+    }
+  ],
+  "last_prices": {},
+  "history": [
+    {
+      "time": "2026-11-27T10:35:07.301759+00:00",
+      "prices": {}
+    }
+  ]
+}
