@@ -38,6 +38,14 @@ def fallback(s,raw):
     if s['name']=='Xbox':
         m=re.search(r'Grand Theft Auto VI\s+Rockstar Games.{0,100}?\$([0-9]+\.[0-9]{2})',t,re.I)
         if m and re.search(r'Xbox Series X\s*\|\s*S',t,re.I): return Decimal(m.group(1))
+    if s['name']=='Best Buy':
+        if not re.search(r'Grand Theft Auto VI Standard Edition\s*[-–]?\s*Xbox Series X,\s*Xbox Series S\s*\[Digital\]',t,re.I): return None
+        m=re.search(r'Set deal alert\s*\$([0-9]+\.[0-9]{2}).{0,250}?Digital Delivery.{0,250}?Redeemable in US only',t,re.I)
+        if m and re.search(r'Add to cart',t,re.I): return Decimal(m.group(1))
+    if s['name']=='G2A':
+        if not re.search(r'Can be activated in United States',t,re.I): return None
+        m=re.search(r'Xbox Series X/S\s*·\s*GLOBAL\s*·\s*Key\s*·\s*Standard Edition\s+([0-9]+\.[0-9]{2})\s*USD',t,re.I)
+        if m: return Decimal(m.group(1))
     if s['name']=='Kinguin':
         if not re.search(r'Can be activated in:\s*United States',t,re.I): return None
         if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key',t,re.I): return None
@@ -90,7 +98,7 @@ def main():
         if price is None: continue
         prev=last.get(name)
         if (prev is not None and price<prev) or (price<=40 and (prev is None or prev>40)):
-            alerts.append(f"{name}: ${price:.2f} (previous: {prev}) — advertised only, fees unverified. {row['url']}")
+            alerts.append(f"{'PRIORITY — ' if price<=40 else ''}{name}: ${price:.2f} (previous: {prev}) — advertised only, fees unverified. {row['url']}")
         last[name]=price
     history=(old.get('history',[])+[{'time':now,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
     webhook=os.getenv('DISCORD_WEBHOOK')
