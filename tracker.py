@@ -23,6 +23,32 @@ def walk(x):
         for v in x.values(): yield from walk(v)
     elif isinstance(x,list):
         for v in x: yield from walk(v)
+class Visible(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.parts=[]; self.hidden=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ('script','style'): self.hidden+=1
+    def handle_endtag(self,tag):
+        if tag in ('script','style'): self.hidden=max(0,self.hidden-1)
+    def handle_data(self,data):
+        if not self.hidden and data.strip(): self.parts.append(data.strip())
+
+def fallback(s,raw):
+    v=Visible(); v.feed(raw); t=' '.join(v.parts)
+    if s['name']=='Xbox':
+        m=re.search(r'Grand Theft Auto VI\s+Rockstar Games.{0,100}?\$([0-9]+\.[0-9]{2})',t,re.I)
+        if m and re.search(r'Xbox Series X\s*\|\s*S',t,re.I): return Decimal(m.group(1))
+    if s['name']=='Kinguin':
+        if not re.search(r'Can be activated in:\s*United States',t,re.I): return None
+        if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key',t,re.I): return None
+        m=re.search(r'Offers from other sellers\s+Lowest price\s+\$([0-9]+\.[0-9]{2})',t,re.I)
+        if m: return Decimal(m.group(1))
+    if s['name']=='LDShop':
+        if not re.search(r'Can be activated in:\s*United States',t,re.I) or not re.search(r'Type:\s*Digital key',t,re.I): return None
+        m=re.search(r'Standard Edition \(No Pre-order Bonus\)\s+From\s*\$\s*([0-9]+\.[0-9]{2})',t,re.I)
+        if m: return Decimal(m.group(1))
+    return None
+
 def check(s):
     r={**s,'status':'No qualifying structured offer','price':None}
     try:
@@ -45,6 +71,9 @@ def check(s):
                     price=Decimal(str(offer['price']))
                     if price.is_finite() and price>0: prices.append(price)
                 except Exception: pass
+        if not prices:
+            candidate=fallback(s,raw)
+            if candidate is not None: prices.append(candidate)
         if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
     except HTTPError as e: r['status']='Unavailable: HTTP '+str(e.code)
     except Exception as e: r['status']='Unavailable: '+type(e).__name__
