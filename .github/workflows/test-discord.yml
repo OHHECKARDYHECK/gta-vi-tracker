@@ -1,0 +1,15 @@
+name: Test Discord
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test notification
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          test -n "$DISCORD_WEBHOOK" || { echo "Webhook secret missing"; exit 1; }
+          curl --fail --silent --show-error -H 'Content-Type: application/json' -d '{"content":"GTA VI Tracker: test notification successful! This is not a price alert.","allowed_mentions":{"parse":[]}}' "$DISCORD_WEBHOOK"
