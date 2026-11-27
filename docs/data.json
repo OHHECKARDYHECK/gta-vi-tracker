@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T21:20:37.402317+00:00",
+  "updated": "2026-11-27T21:37:37.966803+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -13,33 +13,38 @@
         "usd_tokens": 2,
         "title_present": true,
         "region_present": true
-      }
+      },
+      "browser_status": "HTTP 403"
     },
     {
       "name": "Kinguin",
       "url": "https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
-      "status": "No qualifying structured offer",
-      "price": null,
+      "status": "Advertised USD price; fees and checkout unverified",
+      "price": 65.66,
       "diagnostics": {
-        "html_bytes": 1210334,
+        "html_bytes": 1210140,
         "visible_chars": 7712,
         "jsonld_products": 1,
         "usd_tokens": 5,
         "title_present": true,
         "region_present": false
-      }
+      },
+      "browser_status": "Rendered; qualifying offer found",
+      "method": "browser"
     },
     {
       "name": "Xbox",
       "url": "https://www.xbox.com/en-US/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 79.99
+      "price": 79.99,
+      "method": "html"
     },
     {
       "name": "Best Buy",
       "url": "https://www.bestbuy.com/product/grand-theft-auto-vi-standard-edition-xbox-series-x-xbox-series-s-digital/JJGXP3RT6W/sku/6696875",
       "status": "Unavailable: TimeoutError",
-      "price": null
+      "price": null,
+      "browser_status": "Error"
     },
     {
       "name": "Eneba",
@@ -47,13 +52,14 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 199933,
-        "visible_chars": 10006,
+        "html_bytes": 221306,
+        "visible_chars": 11103,
         "jsonld_products": 1,
-        "usd_tokens": 0,
+        "usd_tokens": 7,
         "title_present": true,
         "region_present": true
-      }
+      },
+      "browser_status": "Rendered; qualifying offer not found"
     },
     {
       "name": "G2A",
@@ -67,17 +73,19 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 227880,
-        "visible_chars": 4715,
+        "html_bytes": 228960,
+        "visible_chars": 4719,
         "jsonld_products": 1,
         "usd_tokens": 16,
         "title_present": true,
         "region_present": true
-      }
+      },
+      "browser_status": "Rendered; qualifying offer not found"
     }
   ],
   "last_prices": {
-    "Xbox": 79.99
+    "Xbox": 79.99,
+    "Kinguin": 65.66
   },
   "history": [
     {
@@ -141,12 +149,19 @@
       "prices": {
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-27T21:37:37.966803+00:00",
+      "prices": {
+        "Kinguin": 65.66,
+        "Xbox": 79.99
+      }
     }
   ],
   "initial_sheet_sent": null,
   "execution": {
     "GITHUB_EVENT_NAME": "push",
-    "GITHUB_RUN_ID": "46069619168",
-    "GITHUB_SHA": "72c7be4cce6468fe0972da63fb4edf9315035074"
+    "GITHUB_RUN_ID": "46071432246",
+    "GITHUB_SHA": "d07b570eb47bec7385358ff1d4ab58e837ab752f"
   }
 }
