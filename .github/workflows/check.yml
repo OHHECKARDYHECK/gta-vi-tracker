@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check prices
         env:
-          DISCORD_WEBHOOK: '' # Temporarily muted at user request
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 tracker.py
       - name: Save results
         run: |
