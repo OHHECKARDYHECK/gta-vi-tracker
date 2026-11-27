@@ -55,7 +55,7 @@ def fallback(s,raw):
         if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key \(US\)',t,re.I): return None
         if not re.search(r'Edition\s+Standard',t,re.I): return None
         m=re.search(r'Key\s*·\s*United States\s*A code you redeem on your own account\.\s*\$([0-9]+\.[0-9]{2})',t,re.I)
-        selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\s+keys? in stock\s+1\s+Add to Cart',t,re.I)
+        selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\s+keys? in stock\b',t,re.I)
         if m and selected and m.group(1)==selected.group(1): return Decimal(m.group(1))
     if s['name']=='LDShop':
         if not re.search(r'Can be activated in:\s*United States',t,re.I) or not re.search(r'Type:\s*Digital key',t,re.I): return None
@@ -103,7 +103,7 @@ def main():
         price=row['price']; name=row['name']
         if price is None: continue
         prev=last.get(name)
-        if (prev is not None and price<prev) or (price<=40 and (prev is None or prev>40)):
+        if (prev is not None and Decimal(str(prev))-Decimal(str(price))>=Decimal('0.01')) or (price<=40 and (prev is None or prev>40)):
             alerts.append(f"{'PRIORITY — ' if price<=40 else ''}{name}: ${price:.2f} (previous: {prev}) — advertised only, fees unverified. {row['url']}")
         last[name]=price
     history=(old.get('history',[])+[{'time':now,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
