@@ -71,7 +71,7 @@ def check(s):
         with urllib.request.urlopen(req,timeout=20) as f: raw=f.read(12000000).decode('utf-8','replace')
         p=Parser(); p.feed(raw); prices=[]
         for item in walk(p.items):
-            if 'Product' not in item.get('@type',[]): continue
+            if 'Product' not in (item.get('@type') or []): continue
             desc=' '.join(str(item.get(k,'')) for k in ('name','description')).lower()
             if not re.search(r'grand theft auto (vi|6)\b|gta (vi|6)\b',desc): continue
             if not re.search(r'xbox series',desc): continue
@@ -103,6 +103,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         rows=list(pool.map(check,json.loads(Path('sources.json').read_text())))
     now=datetime.now(timezone.utc).isoformat()
+    execution={k:os.getenv(k) for k in ('GITHUB_EVENT_NAME','GITHUB_RUN_ID','GITHUB_SHA')}
     for row in rows:
         price=row['price']; name=row['name']
         if price is None: continue
@@ -131,5 +132,5 @@ def main():
             sent=now
     elif webhook and sent:
         for msg in alerts: send(msg)
-    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history,'initial_sheet_sent':sent},indent=2))
+    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history,'initial_sheet_sent':sent,'execution':execution},indent=2))
 if __name__=='__main__': main()
