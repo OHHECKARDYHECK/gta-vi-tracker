@@ -25,6 +25,8 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests -v
       - name: Check prices
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
