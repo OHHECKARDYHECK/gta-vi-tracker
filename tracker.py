@@ -65,6 +65,9 @@ def fallback(s,raw):
     return None
 
 def extract(s,raw,r):
+    if s.get('kind')=='comparison':
+        r['status']='Comparison discovery only; direct merchant verification required'
+        return
     p=Parser(); p.feed(raw); prices=[]
     for item in walk(p.items):
         if 'Product' not in (item.get('@type') or []): continue
@@ -99,7 +102,7 @@ def check(s):
         extract(s,raw,r)
     except HTTPError as e: r['status']='Unavailable: HTTP '+str(e.code)
     except Exception as e: r['status']='Unavailable: '+type(e).__name__
-    if r['price'] is None and r['status'] not in ('Unavailable: HTTP 403','Unavailable: HTTP 429','Unavailable: HTTP 401'):
+    if s.get('kind')!='comparison' and r['price'] is None and r['status'] not in ('Unavailable: HTTP 403','Unavailable: HTTP 429','Unavailable: HTTP 401'):
         try:
             from playwright.sync_api import sync_playwright
             with sync_playwright() as pw:
