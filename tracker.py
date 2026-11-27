@@ -64,37 +64,60 @@ def fallback(s,raw):
         if m: return Decimal(m.group(1))
     return None
 
+def extract(s,raw,r):
+    p=Parser(); p.feed(raw); prices=[]
+    for item in walk(p.items):
+        if 'Product' not in (item.get('@type') or []): continue
+        desc=' '.join(str(item.get(k,'')) for k in ('name','description')).lower()
+        if not re.search(r'grand theft auto (vi|6)\b|gta (vi|6)\b',desc): continue
+        if not re.search(r'xbox series',desc): continue
+        if re.search(r'ultimate|deluxe|account|vpn|physical|code.in.box|subscription|game pass|premium edition',desc): continue
+        if not re.search(r'\bstandard\b',desc): continue
+        if not re.search(r'\b(united states|us region|usa|us key)\b',desc): continue
+        if not re.search(r'digital|redeemable|cd key|download code',desc): continue
+        for offer in walk(item.get('offers',[])):
+            if offer.get('@type')!='Offer' or offer.get('priceCurrency')!='USD': continue
+            if str(offer.get('availability','')).split('/')[-1] not in ('InStock','PreOrder'): continue
+            try:
+                price=Decimal(str(offer['price']))
+                if price.is_finite() and price>0: prices.append(price)
+            except Exception: pass
+    if not prices:
+        candidate=fallback(s,raw)
+        if candidate is not None: prices.append(candidate)
+    if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
+    else:
+        v=Visible(); v.feed(raw); visible=' '.join(v.parts)
+        r['diagnostics']={'html_bytes':len(raw),'visible_chars':len(visible),'jsonld_products':sum(1 for x in walk(p.items) if 'Product' in str(x.get('@type',''))),'usd_tokens':len(re.findall(r'\$\s*\d+\.\d{2}|\d+\.\d{2}\s*USD',visible)),'title_present':bool(re.search(r'Grand Theft Auto (VI|6)',visible,re.I)),'region_present':bool(re.search(r'United States|US only',visible,re.I))}
+
+
 def check(s):
     r={**s,'status':'No qualifying structured offer','price':None}
     try:
         req=urllib.request.Request(s['url'],headers={'User-Agent':'Mozilla/5.0 (compatible; PersonalPriceTracker/1.0)', 'Accept':'text/html,application/xhtml+xml', 'Accept-Language':'en-US,en;q=0.9'})
         with urllib.request.urlopen(req,timeout=20) as f: raw=f.read(12000000).decode('utf-8','replace')
-        p=Parser(); p.feed(raw); prices=[]
-        for item in walk(p.items):
-            if 'Product' not in (item.get('@type') or []): continue
-            desc=' '.join(str(item.get(k,'')) for k in ('name','description')).lower()
-            if not re.search(r'grand theft auto (vi|6)\b|gta (vi|6)\b',desc): continue
-            if not re.search(r'xbox series',desc): continue
-            if re.search(r'ultimate|deluxe|account|vpn|physical|code.in.box|subscription|game pass|premium edition',desc): continue
-            if not re.search(r'\bstandard\b',desc): continue
-            if not re.search(r'\b(united states|us region|usa|us key)\b',desc): continue
-            if not re.search(r'digital|redeemable|cd key|download code',desc): continue
-            for offer in walk(item.get('offers',[])):
-                if offer.get('@type')!='Offer' or offer.get('priceCurrency')!='USD': continue
-                if str(offer.get('availability','')).split('/')[-1] not in ('InStock','PreOrder'): continue
-                try:
-                    price=Decimal(str(offer['price']))
-                    if price.is_finite() and price>0: prices.append(price)
-                except Exception: pass
-        if not prices:
-            candidate=fallback(s,raw)
-            if candidate is not None: prices.append(candidate)
-        if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
-        else:
-            v=Visible(); v.feed(raw); visible=' '.join(v.parts)
-            r['diagnostics']={'html_bytes':len(raw),'visible_chars':len(visible),'jsonld_products':sum(1 for x in walk(p.items) if 'Product' in str(x.get('@type',''))),'usd_tokens':len(re.findall(r'\$\s*\d+\.\d{2}|\d+\.\d{2}\s*USD',visible)),'title_present':bool(re.search(r'Grand Theft Auto (VI|6)',visible,re.I)),'region_present':bool(re.search(r'United States|US only',visible,re.I))}
+        extract(s,raw,r)
     except HTTPError as e: r['status']='Unavailable: HTTP '+str(e.code)
     except Exception as e: r['status']='Unavailable: '+type(e).__name__
+    if r['price'] is None and r['status'] not in ('Unavailable: HTTP 403','Unavailable: HTTP 429','Unavailable: HTTP 401'):
+        try:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch(headless=True)
+                try:
+                    page=browser.new_page(locale='en-US')
+                    response=page.goto(s['url'],wait_until='domcontentloaded',timeout=30000)
+                    if response and response.status>=400:
+                        r['browser_status']='HTTP '+str(response.status)
+                    else:
+                        page.wait_for_timeout(3500)
+                        raw=page.content()
+                        extract(s,raw,r)
+                        r['browser_status']='Rendered; qualifying offer '+('found' if r['price'] is not None else 'not found')
+                        if r['price'] is not None: r['method']='browser'
+                finally: browser.close()
+        except Exception as e: r['browser_status']=type(e).__name__
+    elif r['price'] is not None: r['method']='html'
     return r
 def main():
     path=Path('docs/data.json'); path.parent.mkdir(exist_ok=True)
