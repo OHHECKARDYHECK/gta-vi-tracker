@@ -54,7 +54,8 @@ def fallback(s,raw):
         if m: return Decimal(m.group(1))
     if s['name']=='TopPlayer':
         if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key \(US\)',t,re.I): return None
-        if not re.search(r'Edition\s*Standard',t,re.I): return None
+        if not re.search(r'Edition\s*Standard\b',t,re.I): return None
+        if not re.search(r'Your country:\s*United States',t,re.I): return None
         m=re.search(r'Key\s*·\s*United States\s*A code you redeem on your own account\.\s*\$\s*([0-9]+\.[0-9]{2})',t,re.I)
         selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\s+keys? in stock\b',t,re.I)
         if m and selected and m.group(1)==selected.group(1): return Decimal(m.group(1))
@@ -88,7 +89,8 @@ def extract(s,raw,r):
     if not prices:
         candidate=fallback(s,raw)
         if candidate is not None: prices.append(candidate)
-    if prices: r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
+    prices=[p for p in prices if p.is_finite() and p>0]
+    if prices: r.pop('diagnostics',None); r.update(price=float(min(prices)),status='Advertised USD price; fees and checkout unverified')
     else:
         v=Visible(); v.feed(raw); visible=' '.join(v.parts)
         r['diagnostics']={'html_bytes':len(raw),'visible_chars':len(visible),'jsonld_products':sum(1 for x in walk(p.items) if 'Product' in str(x.get('@type',''))),'usd_tokens':len(re.findall(r'\$\s*\d+\.\d{2}|\d+\.\d{2}\s*USD',visible)),'title_present':bool(re.search(r'Grand Theft Auto (VI|6)',visible,re.I)),'region_present':bool(re.search(r'United States|US only',visible,re.I))}
