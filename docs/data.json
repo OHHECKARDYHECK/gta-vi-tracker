@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T12:14:59.766620+00:00",
+  "updated": "2026-11-28T13:24:44.645074+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -44,8 +44,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 221110,
-        "visible_chars": 11106,
+        "html_bytes": 221643,
+        "visible_chars": 11090,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -62,17 +62,9 @@
     {
       "name": "TopPlayer",
       "url": "https://topplayer.gg/games/grand-theft-auto-vi-xbox-series-x-s-cd-key-us",
-      "status": "No qualifying structured offer",
-      "price": null,
-      "diagnostics": {
-        "html_bytes": 229026,
-        "visible_chars": 4731,
-        "jsonld_products": 1,
-        "usd_tokens": 16,
-        "title_present": true,
-        "region_present": true
-      },
-      "browser_status": "Rendered; qualifying offer not found"
+      "status": "Advertised USD price; fees and checkout unverified",
+      "price": 78.58,
+      "method": "html"
     },
     {
       "name": "G2A US",
@@ -158,7 +150,8 @@
   ],
   "last_prices": {
     "Xbox": 79.99,
-    "Kinguin": 65.56
+    "Kinguin": 65.56,
+    "TopPlayer": 78.58
   },
   "history": [
     {
@@ -357,13 +350,26 @@
         "Kinguin": 65.56,
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-28T13:24:44.645074+00:00",
+      "execution": {
+        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_RUN_ID": "46149391635",
+        "GITHUB_SHA": "c4db2eee8b444da51a76502970daf81654eb11cf"
+      },
+      "prices": {
+        "Kinguin": 65.56,
+        "Xbox": 79.99,
+        "TopPlayer": 78.58
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
-    "GITHUB_EVENT_NAME": "schedule",
-    "GITHUB_RUN_ID": "46143609932",
-    "GITHUB_SHA": "fa405e632b5d00ec15872b478329df3afdf2bec4"
+    "GITHUB_EVENT_NAME": "push",
+    "GITHUB_RUN_ID": "46149391635",
+    "GITHUB_SHA": "c4db2eee8b444da51a76502970daf81654eb11cf"
   },
   "alert_deliveries": [
     {
