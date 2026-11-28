@@ -147,6 +147,7 @@ def main():
     history=(old.get('history',[])+[{'time':now,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
     webhook=os.getenv('DISCORD_WEBHOOK')
     sent=old.get('initial_sheet_sent')
+    delivery_history=old.get('alert_deliveries',[])
     def send(msg):
         req=urllib.request.Request(webhook,data=json.dumps({'content':msg,'allowed_mentions':{'parse':[]}}).encode(),headers={'Content-Type':'application/json','User-Agent':'PersonalPriceTracker/1.0'})
         with urllib.request.urlopen(req,timeout=15) as response:
@@ -164,6 +165,8 @@ def main():
             send(msg)
             sent=now
     elif webhook and sent:
-        for msg in alerts: send(msg)
-    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history,'initial_sheet_sent':sent,'execution':execution},indent=2))
+        for msg in alerts:
+            send(msg)
+            delivery_history.append({'time':now,'message':msg,'run_id':execution['GITHUB_RUN_ID']})
+    path.write_text(json.dumps({'updated':now,'rows':rows,'last_prices':last,'history':history,'initial_sheet_sent':sent,'execution':execution,'alert_deliveries':delivery_history[-100:]},indent=2))
 if __name__=='__main__': main()
