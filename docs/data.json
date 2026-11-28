@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T06:03:19.738183+00:00",
+  "updated": "2026-11-28T07:08:19.542600+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -20,7 +20,7 @@
       "name": "Kinguin",
       "url": "https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 65.65,
+      "price": 64.84,
       "browser_status": "Rendered; qualifying offer found",
       "method": "browser"
     },
@@ -44,8 +44,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 221746,
-        "visible_chars": 11106,
+        "html_bytes": 221689,
+        "visible_chars": 11095,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -142,11 +142,23 @@
       "kind": "comparison",
       "status": "Unavailable: HTTP 403",
       "price": null
+    },
+    {
+      "name": "GAMIVO Global",
+      "url": "https://www.gamivo.com/product/grand-theft-auto-6-gta-6",
+      "status": "Unavailable: HTTP 403",
+      "price": null
+    },
+    {
+      "name": "GAMIVO US/CA",
+      "url": "https://www.gamivo.com/product/grand-theft-auto-6-xbox-xbox-series-us-ca-standard",
+      "status": "Unavailable: HTTP 403",
+      "price": null
     }
   ],
   "last_prices": {
     "Xbox": 79.99,
-    "Kinguin": 65.65
+    "Kinguin": 64.84
   },
   "history": [
     {
@@ -309,19 +321,36 @@
         "Kinguin": 65.65,
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-28T07:08:19.542600+00:00",
+      "execution": {
+        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_RUN_ID": "46119728087",
+        "GITHUB_SHA": "dc884f03687b55cfc7c05f4eb74f87a7ac2e9a14"
+      },
+      "prices": {
+        "Kinguin": 64.84,
+        "Xbox": 79.99
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
     "GITHUB_EVENT_NAME": "push",
-    "GITHUB_RUN_ID": "46114737070",
-    "GITHUB_SHA": "96e5242a0a9d810d0586506ea513b62615309e50"
+    "GITHUB_RUN_ID": "46119728087",
+    "GITHUB_SHA": "dc884f03687b55cfc7c05f4eb74f87a7ac2e9a14"
   },
   "alert_deliveries": [
     {
       "time": "2026-11-28T03:01:27.824573+00:00",
       "message": "Kinguin: $65.65 (previous: 65.66) \u2014 advertised only, fees unverified. https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
       "run_id": "46100751426"
+    },
+    {
+      "time": "2026-11-28T07:08:19.542600+00:00",
+      "message": "Kinguin: $64.84 (previous: 65.65) \u2014 advertised only, fees unverified. https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
+      "run_id": "46119728087"
     }
   ]
 }
