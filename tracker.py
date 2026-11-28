@@ -53,8 +53,8 @@ def fallback(s,raw):
         m=re.search(r'Offers from other sellers\s+Lowest price\s+\$\s*([0-9]+\.[0-9]{2})',t,re.I)
         if m: return Decimal(m.group(1))
     if s['name']=='TopPlayer':
-        if not re.search(r'Grand Theft Auto VI Xbox Series X\|S CD Key \(US\)',t,re.I): return None
-        if not re.search(r'Edition\s*Standard\b',t,re.I): return None
+        if not re.search(r'Grand Theft Auto VI Xbox Series X\s*\|\s*S CD Key \(US\)',t,re.I): return None
+        if not re.search(r'Edition\s*Standard(?=\b|from\s*\$)',t,re.I): return None
         if not re.search(r'Your country:\s*United States',t,re.I): return None
         m=re.search(r'Key\s*·\s*United States\s*A code you redeem on your own account\.\s*\$\s*([0-9]+\.[0-9]{2})',t,re.I)
         selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\s+keys? in stock\b',t,re.I)
