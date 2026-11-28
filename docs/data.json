@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T11:35:47.523219+00:00",
+  "updated": "2026-11-28T12:14:59.766620+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -44,7 +44,7 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 221909,
+        "html_bytes": 221110,
         "visible_chars": 11106,
         "jsonld_products": 1,
         "usd_tokens": 7,
@@ -345,13 +345,25 @@
         "Kinguin": 65.56,
         "Xbox": 79.99
       }
+    },
+    {
+      "time": "2026-11-28T12:14:59.766620+00:00",
+      "execution": {
+        "GITHUB_EVENT_NAME": "schedule",
+        "GITHUB_RUN_ID": "46143609932",
+        "GITHUB_SHA": "fa405e632b5d00ec15872b478329df3afdf2bec4"
+      },
+      "prices": {
+        "Kinguin": 65.56,
+        "Xbox": 79.99
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
-    "GITHUB_EVENT_NAME": "push",
-    "GITHUB_RUN_ID": "46140557268",
-    "GITHUB_SHA": "7e8ee06039e1494cb2a0970fe2a786b6f9e22cda"
+    "GITHUB_EVENT_NAME": "schedule",
+    "GITHUB_RUN_ID": "46143609932",
+    "GITHUB_SHA": "fa405e632b5d00ec15872b478329df3afdf2bec4"
   },
   "alert_deliveries": [
     {
