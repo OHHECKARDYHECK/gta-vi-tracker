@@ -144,7 +144,7 @@ def main():
         if (prev is not None and Decimal(str(prev))-Decimal(str(price))>=Decimal('0.01')) or (price<=40 and (prev is None or prev>40)):
             alerts.append(f"{'PRIORITY — ' if price<=40 else ''}{name}: ${price:.2f} (previous: {prev}) — advertised only, fees unverified. {row['url']}")
         last[name]=price
-    history=(old.get('history',[])+[{'time':now,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
+    history=(old.get('history',[])+[{'time':now,'execution':execution,'prices':{r['name']:r['price'] for r in rows if r['price'] is not None}}])[-2016:]
     webhook=os.getenv('DISCORD_WEBHOOK')
     sent=old.get('initial_sheet_sent')
     delivery_history=old.get('alert_deliveries',[])
