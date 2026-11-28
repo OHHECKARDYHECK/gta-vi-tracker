@@ -57,7 +57,7 @@ def fallback(s,raw):
         if not re.search(r'Edition\s*Standard(?=\b|from\s*\$)',t,re.I): return None
         if not re.search(r'Your country:\s*United States',t,re.I): return None
         m=re.search(r'Key\s*·\s*United States\s*A code you redeem on your own account\.\s*\$\s*([0-9]+\.[0-9]{2})',t,re.I)
-        selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\s+keys? in stock\b',t,re.I)
+        selected=re.search(r'\$([0-9]+\.[0-9]{2})\s+\d+\+?\s+keys? in stock\b',t,re.I)
         if m and selected and m.group(1)==selected.group(1): return Decimal(m.group(1))
     if s['name']=='LDShop':
         if not re.search(r'Can be activated in:\s*United States',t,re.I) or not re.search(r'Type:\s*Digital key',t,re.I): return None
