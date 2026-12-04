@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T16:01:00.046301+00:00",
+  "updated": "2026-12-04T23:11:25.449071+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -20,7 +20,7 @@
       "name": "Kinguin",
       "url": "https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 62.64,
+      "price": 62.77,
       "browser_status": "Rendered; qualifying offer found",
       "method": "browser"
     },
@@ -44,8 +44,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 220352,
-        "visible_chars": 10869,
+        "html_bytes": 219963,
+        "visible_chars": 10850,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -63,7 +63,7 @@
       "name": "TopPlayer",
       "url": "https://topplayer.gg/games/grand-theft-auto-vi-xbox-series-x-s-cd-key-us",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 80.26,
+      "price": 80.97,
       "method": "html"
     },
     {
@@ -150,8 +150,8 @@
   ],
   "last_prices": {
     "Xbox": 79.99,
-    "Kinguin": 62.64,
-    "TopPlayer": 80.26
+    "Kinguin": 62.77,
+    "TopPlayer": 80.97
   },
   "history": [
     {
@@ -519,13 +519,26 @@
         "Xbox": 79.99,
         "TopPlayer": 80.26
       }
+    },
+    {
+      "time": "2026-12-04T23:11:25.449071+00:00",
+      "execution": {
+        "GITHUB_EVENT_NAME": "schedule",
+        "GITHUB_RUN_ID": "47444488287",
+        "GITHUB_SHA": "55c209a66b50ed4fe6066e7247029ed50631ea2b"
+      },
+      "prices": {
+        "Kinguin": 62.77,
+        "Xbox": 79.99,
+        "TopPlayer": 80.97
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
     "GITHUB_EVENT_NAME": "schedule",
-    "GITHUB_RUN_ID": "47371024138",
-    "GITHUB_SHA": "238213e4bcf06c98ebde1463e295819722b3d26a"
+    "GITHUB_RUN_ID": "47444488287",
+    "GITHUB_SHA": "55c209a66b50ed4fe6066e7247029ed50631ea2b"
   },
   "alert_deliveries": [
     {
