@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:18:19.901159+00:00",
+  "updated": "2026-12-07T10:00:48.771282+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -7,7 +7,7 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 149574,
+        "html_bytes": 149589,
         "visible_chars": 15180,
         "jsonld_products": 1,
         "usd_tokens": 2,
@@ -44,8 +44,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 220272,
-        "visible_chars": 10829,
+        "html_bytes": 220115,
+        "visible_chars": 10835,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -56,31 +56,21 @@
     {
       "name": "G2A",
       "url": "https://www.g2a.com/grand-theft-auto-vi-xbox-series-x-s-xbox-live-key-global-i10000206686051",
-      "status": "Advertised USD price; fees and checkout unverified",
-      "price": 68.25,
-      "method": "html"
+      "status": "Unavailable: HTTP 403",
+      "price": null
     },
     {
       "name": "TopPlayer",
       "url": "https://topplayer.gg/games/grand-theft-auto-vi-xbox-series-x-s-cd-key-us",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 81.19,
+      "price": 80.73,
       "method": "html"
     },
     {
       "name": "G2A US",
       "url": "https://www.g2a.com/grand-theft-auto-vi-xbox-series-x-s-xbox-live-key-united-states-i10000206686008",
-      "status": "No qualifying structured offer",
-      "price": null,
-      "diagnostics": {
-        "html_bytes": 1954716,
-        "visible_chars": 32798,
-        "jsonld_products": 1,
-        "usd_tokens": 155,
-        "title_present": true,
-        "region_present": true
-      },
-      "browser_status": "Error"
+      "status": "Unavailable: HTTP 403",
+      "price": null
     },
     {
       "name": "GG.deals",
@@ -161,7 +151,7 @@
   "last_prices": {
     "Xbox": 79.99,
     "Kinguin": 62.41,
-    "TopPlayer": 81.19,
+    "TopPlayer": 80.73,
     "G2A": 68.25
   },
   "history": [
@@ -634,13 +624,26 @@
         "G2A": 68.25,
         "TopPlayer": 81.19
       }
+    },
+    {
+      "time": "2026-12-07T10:00:48.771282+00:00",
+      "execution": {
+        "GITHUB_EVENT_NAME": "schedule",
+        "GITHUB_RUN_ID": "47795567298",
+        "GITHUB_SHA": "c9888bc01a38d3220dc9b669509c57d0f6315fc4"
+      },
+      "prices": {
+        "Kinguin": 62.41,
+        "Xbox": 79.99,
+        "TopPlayer": 80.73
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
     "GITHUB_EVENT_NAME": "schedule",
-    "GITHUB_RUN_ID": "47728054502",
-    "GITHUB_SHA": "80d58439965fa80e01d8800d6e7941df410e2315"
+    "GITHUB_RUN_ID": "47795567298",
+    "GITHUB_SHA": "c9888bc01a38d3220dc9b669509c57d0f6315fc4"
   },
   "alert_deliveries": [
     {
@@ -757,6 +760,11 @@
       "time": "2026-12-07T01:18:19.901159+00:00",
       "message": "Kinguin: $62.41 (previous: 62.59) \u2014 advertised only, fees unverified. https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
       "run_id": "47728054502"
+    },
+    {
+      "time": "2026-12-07T10:00:48.771282+00:00",
+      "message": "TopPlayer: $80.73 (previous: 81.19) \u2014 advertised only, fees unverified. https://topplayer.gg/games/grand-theft-auto-vi-xbox-series-x-s-cd-key-us",
+      "run_id": "47795567298"
     }
   ]
 }
