@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T10:00:48.771282+00:00",
+  "updated": "2026-12-07T23:47:56.495559+00:00",
   "rows": [
     {
       "name": "LDShop",
@@ -20,7 +20,7 @@
       "name": "Kinguin",
       "url": "https://www.kinguin.net/category/942150/grand-theft-auto-vi-xbox-series-x-s-cd-key",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 62.41,
+      "price": 65.26,
       "browser_status": "Rendered; qualifying offer found",
       "method": "browser"
     },
@@ -44,8 +44,8 @@
       "status": "No qualifying structured offer",
       "price": null,
       "diagnostics": {
-        "html_bytes": 220115,
-        "visible_chars": 10835,
+        "html_bytes": 220096,
+        "visible_chars": 10834,
         "jsonld_products": 1,
         "usd_tokens": 7,
         "title_present": true,
@@ -63,7 +63,7 @@
       "name": "TopPlayer",
       "url": "https://topplayer.gg/games/grand-theft-auto-vi-xbox-series-x-s-cd-key-us",
       "status": "Advertised USD price; fees and checkout unverified",
-      "price": 80.73,
+      "price": 80.85,
       "method": "html"
     },
     {
@@ -150,8 +150,8 @@
   ],
   "last_prices": {
     "Xbox": 79.99,
-    "Kinguin": 62.41,
-    "TopPlayer": 80.73,
+    "Kinguin": 65.26,
+    "TopPlayer": 80.85,
     "G2A": 68.25
   },
   "history": [
@@ -637,13 +637,26 @@
         "Xbox": 79.99,
         "TopPlayer": 80.73
       }
+    },
+    {
+      "time": "2026-12-07T23:47:56.495559+00:00",
+      "execution": {
+        "GITHUB_EVENT_NAME": "schedule",
+        "GITHUB_RUN_ID": "47947670004",
+        "GITHUB_SHA": "8a4a9d2af58739d0f92debcde46f5bb6eb540c95"
+      },
+      "prices": {
+        "Kinguin": 65.26,
+        "Xbox": 79.99,
+        "TopPlayer": 80.85
+      }
     }
   ],
   "initial_sheet_sent": "2026-11-27T21:46:31.756543+00:00",
   "execution": {
     "GITHUB_EVENT_NAME": "schedule",
-    "GITHUB_RUN_ID": "47795567298",
-    "GITHUB_SHA": "c9888bc01a38d3220dc9b669509c57d0f6315fc4"
+    "GITHUB_RUN_ID": "47947670004",
+    "GITHUB_SHA": "8a4a9d2af58739d0f92debcde46f5bb6eb540c95"
   },
   "alert_deliveries": [
     {
